@@ -4,8 +4,35 @@ description: "Ask for a specific edit to a Google Doc, Sheet, or Slides file. Do
 order: 0
 ---
 
-<section class="value-hero" aria-label="DocuPuncture overview"><div class="value-intro"><div class="value-headline"><p class="value-kind">Agent skill for targeted Google Workspace edits</p><h1>Make targeted edits to the Google files you already have.</h1></div><div class="value-pitch"><p class="value-lede">Ask for a specific edit to a Google Doc, Sheet, or Slides file. DocuPuncture prepares an Apps Script for you to review and run against the existing file, preserving surrounding structure where the edit type supports it.</p><div class="cta-row"><a class="cta cta-primary" href="/install">Install DocuPuncture</a><a class="cta cta-secondary" href="#sentence-example">See the exact sentence change</a></div><p class="value-limit">You review and run the script in Apps Script. Start with a dry run. The skill does not grant Google access, and preservation depends on the operation.</p></div></div>
-<figure class="value-proof worked-example" id="sentence-example" tabindex="-1">
+<section class="stage" data-scene="dry" aria-label="DocuPuncture overview">
+<div class="top">
+<h1>Make targeted edits to the Google files you already have.</h1>
+<div class="pitch">
+<p>Ask for a specific edit to a Doc, Sheet, or Slides file. DocuPuncture prepares an Apps Script for you to review and run on that same file.</p>
+<a class="cta" href="/install">Install DocuPuncture</a>
+</div>
+</div>
+<div class="sheet">
+<div>
+<h2>Pilot schedule</h2>
+<p class="line">Pilot begins on <span class="date"><span data-when="dry">4 May.</span><span data-when="applied" hidden>11 May.</span><span class="tip"><img src="/art/needle.webp" alt="" width="80" height="1431"></span></span></p>
+<p class="line">The review meeting stays on 18&nbsp;May.</p>
+<div class="rest" aria-hidden="true"><span style="width: 94%"></span><span style="width: 88%"></span><span style="width: 97%"></span><span style="width: 41%"></span></div>
+</div>
+<div class="run">
+<div role="group" aria-label="Run">
+<button type="button" data-set="dry" aria-pressed="true">Dry run</button>
+<button type="button" data-set="applied" aria-pressed="false">Apply the edit</button>
+</div>
+<div class="log" aria-live="polite">
+<p data-when="dry">Found “Pilot begins on 4 May.” exactly once. It would become 11 May. Nothing has changed yet.</p>
+<p data-when="applied" hidden>One sentence replaced. The second sentence and the rest of the proposal are outside this edit.</p>
+</div>
+</div>
+</div>
+</section>
+
+<figure class="worked-example" id="sentence-example" tabindex="-1">
 <figcaption>Move a pilot date without rebuilding the proposal</figcaption>
 <p class="example-context">Illustrative Google Docs edit. You provide the existing text and requested change; the agent prepares a script for the same document.</p>
 <section class="example-step" aria-labelledby="example-step-1">
@@ -24,7 +51,9 @@ const after = "Pilot begins on 11 May.";</code></pre><p>The script must find tha
 </section>
 <p class="value-note">The excerpt is not a complete runnable script. Inspect the full script before use. Formatting and comment anchors on replaced text need checking; preservation is not guaranteed.</p>
 <p class="example-links"><a href="#how-a-run-works">Follow the review and apply workflow</a> · <a href="/docs">See supported Google Docs edits</a></p>
-</figure></section>
+</figure>
+
+You review and run the script in Apps Script. Start with a dry run. The skill does not grant Google access, and preservation depends on the operation.
 
 ## What you lose when the file is regenerated
 
@@ -57,3 +86,5 @@ Preservation is a design goal for the operations below. An edit adds a revision.
 On the [Catalyst Forge](https://www.catalystforge.com/open-source) shelf next to [TemperPass](https://temperpass.dev): a rule set you point an agent at.
 
 Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT.
+
+<script src="/scene.js" defer></script>

@@ -10,11 +10,10 @@ export default defineFilepressConfig({
 	lede: "Agent skill for targeted Google Workspace edits",
 	url: 'https://docupuncture.dev',
 	author: 'Catalyst Forge LLC',
-	logo: '/logo.png',
-	ogImage: '/logo.png',
+	logo: null,
+	ogImage: '/og.png',
 	homePage: 'home',
 	nav: [
-		{ label: 'Home', href: '/' },
 		{ label: 'Skills', href: '/skills' },
 		{ label: 'Get started', href: '/install' },
 		{ label: 'Posts', href: '/posts' },
