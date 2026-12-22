@@ -183,6 +183,47 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .prose .comparison-scroll { overflow-x: auto; }
 @media (max-width: 48rem) { .prose > table { display: block; overflow-x: auto; } }
 
+/* Demo controls. A picker chooses the example and a switch changes its state. Both sit on the
+ * demo they control, and neither is shaped like the main button. */
+.stage .demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.stage .picker { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.0625rem; font-weight: 600; }
+.stage .picker select {
+	min-height: 48px; max-width: 100%; padding: 0 2.5rem 0 0.9rem; border: 2px solid currentColor; border-radius: var(--cta-radius, 6px);
+	background: transparent linear-gradient(45deg, transparent 50%, currentColor 50% 60%, transparent 60%) no-repeat right 1.25rem center / 0.5rem 0.4rem;
+	background-image: linear-gradient(45deg, transparent 50%, currentColor 0), linear-gradient(-45deg, transparent 50%, currentColor 0);
+	background-position: right 1.4rem top 53%, right 1rem top 53%; background-size: 0.42rem 0.42rem; background-repeat: no-repeat;
+	color: inherit; font: inherit; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.stage .picker option { background: #fff; color: #111; }
+.stage .switch { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: calc(var(--cta-radius, 6px) + 4px); background: var(--switch, rgba(0, 0, 0, 0.24)); }
+.stage .switch button { min-height: 44px; padding: 0.3rem 1.1rem; border: 0; border-radius: var(--cta-radius, 6px); background: transparent; color: var(--switch-ink, inherit); font-size: 1.0625rem; font-weight: 600; line-height: 1.15; }
+.stage .switch button[aria-pressed='true'] { background: var(--switch-on, #fff); color: var(--switch-on-ink, #111); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+
+/* xFacts labels keep the width of a label. */
+.home-with-rail:has(.stage) > .xfacts-rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)) !important; }
+
+/* Phones: one row of navigation, tables that keep readable columns, labels you swipe through. */
+@media (max-width: 40rem) {
+	.site-header .wrap { padding-block: 0.8rem 0.5rem; }
+	.site-nav { gap: 0 1.1rem; font-size: 1rem; }
+	.site-nav .nav-github .nav-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.site-nav .nav-github { min-width: 32px; justify-content: flex-start; }
+	.site-footer .wrap, .site-footer .footer-end { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+	.site-footer :is(.footer-links, .footer-collections) { flex-wrap: wrap; gap: 0 1.25rem; justify-content: flex-start; }
+	.stage .demo-bar { align-items: stretch; }
+	.stage .demo-bar > * { flex: 1 1 100%; }
+	.stage .picker select { flex: 1; min-width: 0; }
+	.stage .switch { width: 100%; }
+	.prose pre, .prose pre code { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+	.prose pre { padding: 1rem; tab-size: 2; }
+	.prose :is(th, td) { padding-right: 1rem; }
+	.prose table:has(tr > :nth-child(4)) { display: block; overflow-x: auto; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td) { min-width: 8.5rem; }
+	.prose table:has(tr > :nth-child(4)) :is(th, td):first-child { min-width: 7rem; }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) { display: flex !important; flex-flow: row nowrap !important; gap: 0.9rem; width: 100% !important; padding: 0 var(--gutter) 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); }
+	.home-with-rail:has(.stage) > .xfacts-rail:has(> :nth-child(2)) > * { flex: 0 0 min(19rem, 84vw); scroll-snap-align: start; }
+}
+
 /* ---- This site only ---- */
 .stage { display: flex; flex-direction: column; min-height: 63.75rem; overflow: hidden; }
 .stage .top { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.6rem 4rem; padding: 1.6rem var(--gutter) 3.6rem; }
@@ -192,23 +233,22 @@ main.wrap > .home-with-rail:has(.stage) { display: block !important; }
 .stage .sheet h2 { margin-bottom: 1.1rem; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 700; }
 .stage .line { font-size: clamp(2.05rem, 5.15vw, 4.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; }
 .stage .date { position: relative; display: inline-block; font-weight: 700; white-space: nowrap; }
-.stage[data-scene='dry'] .date { box-shadow: inset 0 -0.13em 0 -0.05em #d3121f; }
-.stage[data-scene='applied'] .date { color: #c20f1b; }
+.stage[data-view='dry'] .date { box-shadow: inset 0 -0.13em 0 -0.05em #d3121f; }
+.stage[data-view='applied'] .date { color: #c20f1b; }
 .stage .tip { position: absolute; left: 60%; top: 45%; width: 0; height: 0; }
-.stage .tip img { position: absolute; bottom: 0; left: 0; width: auto; max-width: none; height: clamp(300px, 43vw, 620px); margin-left: clamp(-17px, -1.2vw, -8px); transform-origin: 50% 100%; transform: rotate(var(--lean, 29deg)); filter: drop-shadow(-14px 8px 6px rgba(60, 0, 6, 0.35)); transition: transform 0.55s cubic-bezier(0.5, 0, 0.2, 1); }
-.stage[data-scene='dry'] .tip img { transform: rotate(var(--lean, 29deg)) translateY(-46px); }
+.stage .tip img { position: absolute; bottom: 0; left: 0; width: auto; max-width: none; height: clamp(240px, 26vw, 400px); margin-left: clamp(-17px, -1.2vw, -8px); transform-origin: 50% 100%; transform: rotate(var(--lean, 29deg)); filter: drop-shadow(-14px 8px 6px rgba(60, 0, 6, 0.35)); transition: transform 0.55s cubic-bezier(0.5, 0, 0.2, 1); }
+.stage[data-view='dry'] .tip img { transform: rotate(var(--lean, 29deg)) translateY(-46px); }
 .stage .rest { display: flex; flex-direction: column; gap: 19px; margin-top: 2.5rem; }
 .stage .rest span { height: 15px; background: #ebe6e5; }
-.stage .run { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
-.stage .run div:first-child { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-.stage .run button { min-height: 56px; padding: 0 1.6rem; border: 3px solid #1a0d0e; border-radius: 0; background: #fff; color: #1a0d0e; font-size: 1.1875rem; font-weight: 700; }
-.stage .run [aria-pressed='true'] { background: #1a0d0e; color: #fff; }
-.stage .log { flex: 1 1 24rem; min-width: 0; font-size: 1.25rem; line-height: 1.42; }
+.stage { --switch: #e6dedd; --switch-on: #1a0d0e; --switch-on-ink: #fff; }
+.stage .sheet .demo-bar { position: relative; z-index: 1; }
+.stage .log { max-width: 38rem; min-height: 3.2rem; margin: 1rem 0 clamp(5rem, 9vw, 8rem); font-size: 1.1875rem; line-height: 1.42; }
+.stage .sheet h2, .stage .line { max-width: 88%; }
 @media (max-width: 62rem) { .stage { min-height: 0; } }
 /* When the intro drops under the headline, the needle stands to its right. */
-@media (max-width: 80rem) { .stage .pitch { margin-left: 0; } .stage .tip img { --lean: 14deg; height: 300px; margin-left: -8px; } }
+@media (max-width: 80rem) { .stage .pitch { margin-left: 0; } .stage .tip img { --lean: 18deg; height: 230px; margin-left: -8px; } }
 /* On a phone the needle drops almost straight down, beside the button. */
-@media (max-width: 40rem) { .stage .line { font-size: clamp(1.4rem, 7.3vw, 2.05rem); } .stage .tip img { --lean: 4deg; height: 196px; margin-left: -7px; } .stage .rest span { height: 11px; } .stage .rest { gap: 14px; margin-top: 1.75rem; } .stage .sheet { padding-top: 3.25rem; } }
+@media (max-width: 40rem) { .stage .line { font-size: clamp(1.4rem, 7.3vw, 2.05rem); } .stage .tip img { --lean: 16deg; height: 112px; margin-left: -4px; } .stage[data-view='dry'] .tip img { transform: rotate(16deg) translateY(-18px); } .stage .log { min-height: 5rem; margin-bottom: 4.25rem; font-size: 1.125rem; } .stage .sheet h2, .stage .line { max-width: none; } .stage .sheet { margin-inline: 10px; padding-inline: 14px; } .stage .rest span { height: 11px; } .stage .rest { gap: 14px; margin-top: 1.75rem; } .stage .sheet { padding-top: 1.25rem; } }
 
 /* Wide screens: the header sits on the opening scene, so its material runs to the top edge. */
 @media (min-width: 75rem) {

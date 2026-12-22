@@ -4,7 +4,7 @@ description: "Ask for a specific edit to a Google Doc, Sheet, or Slides file. Do
 order: 0
 ---
 
-<section class="stage" data-scene="dry" aria-label="DocuPuncture overview">
+<section class="stage" data-demo="case=party view=dry" data-view="dry" aria-label="DocuPuncture overview">
 <div class="top">
 <h1>Make targeted edits to the Google files you already have.</h1>
 <div class="pitch">
@@ -14,20 +14,32 @@ order: 0
 </div>
 <div class="sheet">
 <div>
-<h2>Pilot schedule</h2>
-<p class="line">Pilot begins on <span class="date"><span data-when="dry">4 May.</span><span data-when="applied" hidden>11 May.</span><span class="tip"><img src="/art/needle.webp" alt="" width="80" height="1431"></span></span></p>
-<p class="line">The review meeting stays on 18&nbsp;May.</p>
-<div class="rest" aria-hidden="true"><span style="width: 94%"></span><span style="width: 88%"></span><span style="width: 97%"></span><span style="width: 41%"></span></div>
-</div>
-<div class="run">
-<div role="group" aria-label="Run">
-<button type="button" data-set="dry" aria-pressed="true">Dry run</button>
-<button type="button" data-set="applied" aria-pressed="false">Apply the edit</button>
+<div class="demo-bar">
+<label class="picker">Edit <select data-pick="case"><option value="party">A block party notice</option><option value="trip">A school newsletter</option><option value="pilot">A project proposal</option></select></label>
+<div class="switch" role="group" aria-label="Run"><button type="button" data-set="view=dry" aria-pressed="true">Dry run</button><button type="button" data-set="view=applied" aria-pressed="false">Apply the edit</button></div>
 </div>
 <div class="log" aria-live="polite">
-<p data-when="dry">Found “Pilot begins on 4 May.” exactly once. It would become 11 May. Nothing has changed yet.</p>
-<p data-when="applied" hidden>One sentence replaced. The second sentence and the rest of the proposal are outside this edit.</p>
+<p data-show="case=party view=dry">Found “The party starts at 4 pm.” exactly once. It would become 5 pm. Nothing has changed yet.</p>
+<p data-show="case=trip view=dry" hidden>Found “The trip is on 9 October.” exactly once. It would become 16 October. Nothing has changed yet.</p>
+<p data-show="case=pilot view=dry" hidden>Found “Pilot begins on 4 May.” exactly once. It would become 11 May. Nothing has changed yet.</p>
+<p data-show="view=applied" hidden>One date replaced. The next line and the rest of the document are outside this edit.</p>
 </div>
+<div data-show="case=party">
+<h2>Maple Street block party</h2>
+<p class="line">The party starts at <span class="date"><span data-show="view=dry">4 pm.</span><span data-show="view=applied" hidden>5 pm.</span><span class="tip"><img src="/art/needle.webp" alt="" width="80" height="1431"></span></span></p>
+<p class="line">Bring a chair and a dish to share.</p>
+</div>
+<div data-show="case=trip" hidden>
+<h2>Field trip reminder</h2>
+<p class="line">The trip is on <span class="date"><span data-show="view=dry">9 October.</span><span data-show="view=applied" hidden>16 October.</span><span class="tip"><img src="/art/needle.webp" alt="" width="80" height="1431"></span></span></p>
+<p class="line">Permission slips are still due on 2&nbsp;October.</p>
+</div>
+<div data-show="case=pilot" hidden>
+<h2>Pilot schedule</h2>
+<p class="line">Pilot begins on <span class="date"><span data-show="view=dry">4 May.</span><span data-show="view=applied" hidden>11 May.</span><span class="tip"><img src="/art/needle.webp" alt="" width="80" height="1431"></span></span></p>
+<p class="line">The review meeting stays on 18&nbsp;May.</p>
+</div>
+<div class="rest" aria-hidden="true"><span style="width: 94%"></span><span style="width: 88%"></span><span style="width: 97%"></span><span style="width: 41%"></span></div>
 </div>
 </div>
 </section>
@@ -83,8 +95,8 @@ Preservation is a design goal for the operations below. An edit adds a revision.
 
 [Install in your agent](/install) · [Skills](/skills) · [Posts](/posts) · [GitHub](https://github.com/Catalyst-Forge-LLC/docupuncture)
 
-On the [Catalyst Forge](https://www.catalystforge.com/open-source) shelf next to [TemperPass](https://temperpass.dev): a rule set you point an agent at.
+On the [Catalyst Forge](https://catalystforge.com/tools/) shelf next to [TemperPass](https://temperpass.dev): a rule set you point an agent at.
 
-Built by [Catalyst Forge LLC](https://www.catalystforge.com). MIT.
+Built by [Catalyst Forge LLC](https://catalystforge.com/tools/). MIT.
 
-<script src="/scene.js" defer></script>
+<script src="/demo.js" defer></script>
